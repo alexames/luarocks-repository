@@ -91,12 +91,11 @@ build = {
       ["musica.dynamics"] = "src/expression/dynamics.lua",
 
       -- Song / Export
-      ["musica.instrument"] = "src/song/instrument.lua",
+      ["musica.harmony"] = "src/scale/harmony.lua",
       ["musica.key_signature"] = "src/song/key_signature.lua",
       ["musica.lilypond"] = "src/song/lilypond.lua",
       ["musica.midi_conversion"] = "src/song/midi_conversion.lua",
       ["musica.timeline"] = "src/song/timeline.lua",
-      ["musica.pattern"] = "src/song/pattern.lua",
       ["musica.song"] = "src/song/song.lua",
 
       -- Contour (shape description / classification / realization)
