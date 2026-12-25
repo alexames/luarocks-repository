@@ -7,6 +7,14 @@ on:
         description: 'The luarocks package name (e.g. llx, lua-midi, musica)'
         required: true
         type: string
+      dev-server:
+        description: >-
+          Keep the scm rockspec in dev/, for "luarocks install --dev". In the
+          root, LuaRocks prefers it to every release, and so never installs a
+          binary rock.
+        required: false
+        type: boolean
+        default: false
     secrets:
       REPO_ACCESS_TOKEN:
         required: true
@@ -31,13 +39,34 @@ jobs:
         path: luarocks-repository
         token: ${{ secrets.REPO_ACCESS_TOKEN }}
 
+    # The version that Ubuntu has leaves manifest-5.5 as it is.
     - name: Install LuaRocks
+      env:
+        LUAROCKS: 3.13.0
       run: |
         sudo apt-get update
-        sudo apt-get install -y luarocks
+        sudo apt-get install -y lua5.4 liblua5.4-dev
+        mkdir "$RUNNER_TEMP/luarocks"
+        cd "$RUNNER_TEMP/luarocks"
+        curl --fail --silent --show-error --location --retry 3 \
+          "https://luarocks.github.io/luarocks/releases/luarocks-$LUAROCKS.tar.gz" \
+          | tar -xz --strip-components=1
+        ./configure --lua-version=5.4
+        make
+        sudo make install
 
     - name: Copy SCM rockspec
-      run: cp ${{ inputs.package-name }}-scm-1.rockspec luarocks-repository/
+      env:
+        ROCKSPEC: ${{ inputs.package-name }}-scm-1.rockspec
+        DEV_SERVER: ${{ inputs.dev-server }}
+      run: |
+        if [ "$DEV_SERVER" = true ]; then
+          mkdir -p luarocks-repository/dev
+          cp "$ROCKSPEC" luarocks-repository/dev/
+          rm -f "luarocks-repository/$ROCKSPEC"
+        else
+          cp "$ROCKSPEC" luarocks-repository/
+        fi
 
     - name: Generate versioned rockspec
       if: startsWith(github.ref, 'refs/tags/v')
@@ -49,7 +78,9 @@ jobs:
 
     - name: Regenerate manifests
       working-directory: luarocks-repository
-      run: luarocks-admin make-manifest .
+      run: |
+        luarocks-admin make-manifest .
+        if [ -d dev ]; then luarocks-admin make-manifest dev; fi
 
     - name: Commit and push
       working-directory: luarocks-repository
