@@ -93,18 +93,18 @@ repository = {
       },
       ["0.1.0-52"] = {
          {
-            arch = "win32-x86_64"
+            arch = "rockspec"
          },
          {
-            arch = "rockspec"
+            arch = "win32-x86_64"
          }
       },
       ["0.1.0-53"] = {
          {
-            arch = "win32-x86_64"
+            arch = "rockspec"
          },
          {
-            arch = "rockspec"
+            arch = "win32-x86_64"
          }
       },
       ["0.1.0-54"] = {
@@ -117,10 +117,10 @@ repository = {
       },
       ["0.1.0-55"] = {
          {
-            arch = "win32-x86_64"
+            arch = "rockspec"
          },
          {
-            arch = "rockspec"
+            arch = "win32-x86_64"
          }
       },
       ["0.1.1-1"] = {
