@@ -187,6 +187,46 @@ repository = {
          {
             arch = "rockspec"
          }
+      },
+      ["0.1.4-51"] = {
+         {
+            arch = "rockspec"
+         },
+         {
+            arch = "win32-x86_64"
+         }
+      },
+      ["0.1.4-52"] = {
+         {
+            arch = "rockspec"
+         },
+         {
+            arch = "win32-x86_64"
+         }
+      },
+      ["0.1.4-53"] = {
+         {
+            arch = "rockspec"
+         },
+         {
+            arch = "win32-x86_64"
+         }
+      },
+      ["0.1.4-54"] = {
+         {
+            arch = "rockspec"
+         },
+         {
+            arch = "win32-x86_64"
+         }
+      },
+      ["0.1.4-55"] = {
+         {
+            arch = "rockspec"
+         },
+         {
+            arch = "win32-x86_64"
+         }
       }
    },
    musica = {
